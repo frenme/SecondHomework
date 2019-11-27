@@ -10,8 +10,11 @@ DIRS = (
 )
 
 
-def generate(rows, cols):
-    rng = random.Random()
+def generate(rows, cols, seed=None):
+    if seed is None:
+        rng = random.Random()
+    else:
+        rng = random.Random(seed)
     grid = Grid(rows, cols)
     visited = set()
     stack = [(0, 0)]
@@ -36,4 +39,6 @@ def generate(rows, cols):
         grid.cell(nr, nc).walls[back] = False
         visited.add((nr, nc))
         stack.append((nr, nc))
+    if len(visited) != rows * cols:
+        raise RuntimeError("generator left a closed cell")
     return grid
