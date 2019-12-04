@@ -1,6 +1,7 @@
 def render(grid, path=None, start=(0, 0), goal=None):
     if goal is None:
         goal = (grid.rows - 1, grid.cols - 1)
+    marks = set(path or [])
     lines = []
     top = "+"
     for _col in range(grid.cols):
@@ -14,9 +15,12 @@ def render(grid, path=None, start=(0, 0), goal=None):
             if col == 0:
                 mid += "|"
                 bot += "+"
-            if (row, col) == start:
+            point = (row, col)
+            if point in marks:
+                mark = "*"
+            elif point == start:
                 mark = "S"
-            elif (row, col) == goal:
+            elif point == goal:
                 mark = "E"
             else:
                 mark = " "
