@@ -1,5 +1,6 @@
 import unittest
 
+from maze.draw import render
 from maze.generator import generate
 from maze.solver import neighbors, solve
 
@@ -25,6 +26,14 @@ class MazeTest(unittest.TestCase):
         grid = generate(2, 2, 1)
         path = solve(grid)
         self.assertGreaterEqual(len(path), 2)
+
+    def test_finish_mark_stays(self):
+        grid = generate(5, 5, 9)
+        path = solve(grid)
+        text = render(grid, path)
+        self.assertIn("S", text)
+        self.assertIn("E", text)
+        self.assertIn("*", text)
 
 
 if __name__ == "__main__":

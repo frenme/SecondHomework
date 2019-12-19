@@ -16,12 +16,12 @@ def render(grid, path=None, start=(0, 0), goal=None):
                 mid += "|"
                 bot += "+"
             point = (row, col)
-            if point in marks:
-                mark = "*"
-            elif point == start:
+            if point == start:
                 mark = "S"
             elif point == goal:
                 mark = "E"
+            elif point in marks:
+                mark = "*"
             else:
                 mark = " "
             mid += " " + mark + " "
